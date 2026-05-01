@@ -11,6 +11,7 @@ import Backdrop from "./components/Backdrop";
 import HomeScreen from "./screens/HomeScreen";
 import ProductScreen from "./screens/ProductScreen";
 import CartScreen from "./screens/CartScreen";
+import CheckoutScreen from "./screens/CheckoutScreen";
 import SignUp from "./screens/SignUp";
 import SignIn from "./screens/SignIn";
 import AdminAddProduct from "./screens/AdminAddProduct";
@@ -20,8 +21,8 @@ import { setUserDeatils } from "./redux/actions/userAction";
 
 function App() {
   const [sideToggle, setSideToggle] = useState(false);
-  // fetchCart
   const dispatch = useDispatch();
+
   useEffect(() => {
     dispatch(fetchCart());
     dispatch(setUserDeatils());
@@ -38,6 +39,7 @@ function App() {
           <Route exact path="/" component={HomeScreen} />
           <Route exact path="/product/:id" component={ProductScreen} />
           <Route exact path="/cart" component={CartScreen} />
+          <Route exact path="/checkout" component={CheckoutScreen} />
           <Route exact path="/signup" component={SignUp} />
           <Route exact path="/signin" component={SignIn} />
           <Route exact path="/admin/add-product" component={AdminAddProduct} />
