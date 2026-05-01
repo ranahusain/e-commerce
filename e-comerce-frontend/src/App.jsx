@@ -13,6 +13,7 @@ import ProductScreen from './screens/ProductScreen'
 import CartScreen from './screens/CartScreen'
 import SignUp from './screens/SignUp'
 import SignIn from './screens/SignIn'
+import AdminAddProduct from './screens/AdminAddProduct'
 import {useDispatch} from 'react-redux'
 import {fetchCart} from './redux/actions/cartActions'
 import {setUserDeatils} from './redux/actions/userAction'
@@ -39,6 +40,7 @@ function App() {
           <Route exact path="/cart" component={CartScreen} />
           <Route exact path="/signup" component={SignUp} />
           <Route exact path="/signin" component={SignIn} />
+          <Route exact path="/admin/add-product" component={AdminAddProduct} />
         </Switch>
       </main>
     </Router>

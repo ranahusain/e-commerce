@@ -45,6 +45,12 @@ const Navbar = ({click}) => {
           <Link to="/">Shop</Link>
         </li>
 
+        {user.userInfo.isLogin && user.userInfo.details.isAdmin && (
+          <li>
+            <Link to="/admin/add-product">Add Product</Link>
+          </li>
+        )}
+
         {!user.userInfo.isLogin ? (
           <li>
             <Link to="/signin">Login</Link>
