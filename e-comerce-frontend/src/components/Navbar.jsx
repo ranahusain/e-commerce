@@ -1,29 +1,29 @@
-import './Navbar.css'
-import {Link, useHistory} from 'react-router-dom'
-import {useDispatch, useSelector} from 'react-redux'
-import {useMemo} from 'react'
-import {logout} from '../utils/localstorage'
-import {setInitialState} from '../redux/actions/userAction'
+import "./Navbar.css";
+import { Link, useHistory } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useMemo } from "react";
+import { logout } from "../utils/localstorage";
+import { setInitialState } from "../redux/actions/userAction";
 
-const Navbar = ({click}) => {
-  const cart = useSelector(state => state.cart)
-  const history = useHistory()
-  const user = useSelector(state => state.user)
-  const dispatch = useDispatch()
+const Navbar = ({ click }) => {
+  const cart = useSelector((state) => state.cart);
+  const history = useHistory();
+  const user = useSelector((state) => state.user);
+  const dispatch = useDispatch();
   // console.log({user})
 
-  const {cartItems} = cart
+  const { cartItems } = cart;
 
   const getCartCount = () => {
-    return cartItems.reduce((qty, item) => Number(item.qty) + qty, 0)
-  }
+    return cartItems.reduce((qty, item) => Number(item.qty) + qty, 0);
+  };
 
   const _handleLogout = () => {
     // console.log('click')
-    dispatch(setInitialState())
-    logout()
-    history.push('/')
-  }
+    dispatch(setInitialState());
+    logout();
+    history.push("/");
+  };
 
   return (
     <nav className="navbar">
@@ -68,7 +68,7 @@ const Navbar = ({click}) => {
         <div></div>
       </div>
     </nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
